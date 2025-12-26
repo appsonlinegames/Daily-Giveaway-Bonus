@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giveaway Bonus</title>
+
+<!-- FAVICON -->
+<link rel="icon" type="image/png" href="https://i.imgur.com/f1lrrXV.png">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background-color: white; /* White background */
+}
+
+/* Overlay - transparent for white background */
+.overlay {
+    background: transparent;
+    min-height: 100vh;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Text styles */
+.congrats-text {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(52px, 5vw, 40px);
+    color: red;
+    font-weight: bold;
+    animation: blink 1.3s infinite;
+}
+
+.lucky-text {
+    font-size: clamp(24px, 3vw, 22px);
+    color: black;
+    font-weight: bold;
+    margin: 10px 0 20px;
+}
+
+/* Images */
+.bottom-image {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    cursor: pointer;
+}
+
+/* Share section */
+.share-text {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+/* Recent Activity Section */
+#onlineActivity {
+    margin-top: 30px;
+    width: 90%;
+    max-width: 500px;
+    text-align: left;
+    display: none; /* hidden initially */
+}
+
+.activityItem {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.activityItem img.flag {
+    margin-right: 8px;
+    width: 24px;
+    height: 18px;
+}
+
+/* Blink animation */
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+</style>
+
+<!-- jQuery for activity -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+
+</head>
+<body>
+
+<div class="overlay">
+
+    <!-- Top Text -->
+    <div class="congrats-text">Congratulations!</div>
+
+    <div class="lucky-text">
+        You are Today's Lucky Player – <span id="today-date"></span>
+    </div>
+
+    <!-- Clickable Image -->
+    <img
+        src="https://i.imgur.com/KkknQF7.gif"
+        alt="Bottom Image"
+        class="bottom-image"
+        style="max-width:500px; width:100%; height:auto; cursor:pointer;"
+        onclick="window.location.href='https://magadownloads.com/1184543';"
+    >
+
+    <!-- Recent Activity Section -->
+    <section id="onlineActivity">
+        <h3>Recent Activity</h3>
+        <div id="activityBody"></div>
+    </section>
+
+
+
+    <div class="share-text" style="margin-top: 10px; font-size:12px; color: red;">
+        Claim your bonus now before it expires!
+    </div>
+
+</div>
+
+<script>
+// Set today's date
+const today = new Date();
+const months = [
+  "January","February","March","April","May","June",
+  "July","August","September","October","November","December"
+];
+document.getElementById("today-date").textContent =
+  months[today.getMonth()] + " " +
+  today.getDate() + ", " +
+  today.getFullYear();
+
+// Recent Activity Simulation
+$(function () {
+    const users = ['Alex91', 'Kenndy', 'CasinoFan', 'Nicolas2', 'GoldWin'];
+    const countries = ['us', 'gb', 'fr', 'de', 'ca', 'au', 'it', 'es'];
+
+    const userFlags = {};
+    users.forEach(user => {
+        userFlags[user] = countries[Math.floor(Math.random() * countries.length)];
+    });
+
+    let userQueue = [...users];
+
+    setInterval(function () {
+        $('#onlineActivity').fadeIn();
+
+        if ($('.activityItem').length > 4) {
+            $('.activityItem').first().remove();
+        }
+
+        const user = userQueue.shift();
+        const country = userFlags[user];
+        const minutesAgo = Math.floor(Math.random() * 5) + 1;
+
+        $('#activityBody').append(
+            `<div class="activityItem">
+                <img class="flag" src="https://flagcdn.com/24x18/${country}.png" alt="${country}">
+                <span><strong>${user}</strong> (${minutesAgo} minutes ago) claimed a bonus</span>
+            </div>`
+        );
+
+        userQueue.push(user);
+
+    }, 2500);
+});
+</script>
+
+</body>
+</html>
